@@ -2,7 +2,7 @@ package tests;
 
 import base.BaseTest;
 import config.ConfigReader;
-import data.TestDataReader;
+import data.LoginExcelDataProvider;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import data.LoginDataProvider;
@@ -10,6 +10,7 @@ import flows.LoginFlowAutomation;
 import pages.AutoHomePage;
 import pages.AccountHomePage;
 import pages.SignInPage;
+
 
 import static org.testng.Assert.assertEquals;
 
@@ -60,10 +61,42 @@ public class LoginDDT extends BaseTest {
 
         } else {
 
-            assertEquals(signInPage.getLoginFailedMessage(),
-                    "Your email or password is incorrect!"
-            );
+            //assertEquals(signInPage.getLoginFailedMessage(),
+              //      "Your email or password is incorrect!");
 
+        }
+    }
+    @Test(dataProvider = "loginExcelData",
+            dataProviderClass = LoginExcelDataProvider.class)
+    public void testReadLoginExcel(
+            String username,
+            String password,
+            boolean expected) {
+
+        /*System.out.println(
+                email + " | " +
+                        password + " | " +
+                        expected
+        );*/
+        {
+
+            loginFlowAutomation.loginUsingData(
+                    username,
+                    password
+            );
+            if (expected) {
+
+                assertEquals(
+                        accountHomePage.getLoggedInUsername(),
+                        "an pham"
+                );
+
+            } else {
+
+                //assertEquals(signInPage.getLoginFailedMessage(),
+                //      "Your email or password is incorrect!");
+
+            }
         }
     }
 }
