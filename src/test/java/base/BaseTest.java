@@ -7,13 +7,20 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.ITestResult;
 import utils.ScreenShotUtil;
+import com.aventstack.extentreports.*;
+import utils.ExtentManager;
+import java.lang.reflect.Method;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+    public static WebDriver driver;
+    protected static ExtentReports extent = ExtentManager.getReporter();
+
+    protected ExtentTest test;
 
     @BeforeMethod
-    public void setUp() {
+    public void setUp(Method method) {
+        test = extent.createTest(method.getName());
 
         ChromeOptions options = new ChromeOptions();
 
@@ -25,19 +32,44 @@ public class BaseTest {
         driver.manage().window().maximize();
     }
 
+
     @AfterMethod
     public void tearDown(ITestResult result) {
 
-        if (result.getStatus() == ITestResult.FAILURE) {
+        if (result.getStatus() == ITestResult.SUCCESS) {
 
-            ScreenShotUtil.takeScreenshot(
+            String path = ScreenShotUtil.takeScreenshot(
                     driver,
-                    result.getName()
+                    result.getMethod().getMethodName() + "_PASS"
             );
+
+            test.pass("Passed");
+
+            try {
+                test.addScreenCaptureFromPath(path);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+        } else if (result.getStatus() == ITestResult.FAILURE) {
+
+            String path = ScreenShotUtil.takeScreenshot(
+                    driver,
+                    result.getMethod().getMethodName() + "_FAIL"
+            );
+
+            test.fail(result.getThrowable());
+
+            try {
+                test.addScreenCaptureFromPath(path);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
         }
 
         driver.quit();
 
+        extent.flush();
     }
 }

@@ -14,6 +14,8 @@ target/
 *.iml
 *.ipr
 .idea/target
+/screenshots/
+
 
 
 ### Eclipse ###
