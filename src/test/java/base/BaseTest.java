@@ -5,6 +5,8 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.ITestResult;
+import utils.ScreenShotUtil;
 
 public class BaseTest {
 
@@ -24,10 +26,18 @@ public class BaseTest {
     }
 
     @AfterMethod
-    public void tearDown() {
+    public void tearDown(ITestResult result) {
 
-        if (driver != null) {
-            driver.quit();
+        if (result.getStatus() == ITestResult.FAILURE) {
+
+            ScreenShotUtil.takeScreenshot(
+                    driver,
+                    result.getName()
+            );
+
         }
+
+        driver.quit();
+
     }
 }
