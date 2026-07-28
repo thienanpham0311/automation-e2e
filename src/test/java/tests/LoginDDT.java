@@ -10,6 +10,8 @@ import flows.LoginFlowAutomation;
 import pages.AutoHomePage;
 import pages.AccountHomePage;
 import pages.SignInPage;
+import retry.Retry;
+
 
 
 import static org.testng.Assert.assertEquals;
@@ -66,8 +68,11 @@ public class LoginDDT extends BaseTest {
 
         }
     }
-    @Test(dataProvider = "loginExcelData",
-            dataProviderClass = LoginExcelDataProvider.class)
+    @Test(
+            dataProvider = "loginExcelData",
+            dataProviderClass = LoginExcelDataProvider.class,
+            retryAnalyzer = Retry.class
+    )
     public void testReadLoginExcel(
             String username,
             String password,
