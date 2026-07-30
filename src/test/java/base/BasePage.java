@@ -83,4 +83,13 @@ public class BasePage{
                 ExpectedConditions.invisibilityOfElementLocated(locator)
         );
     }
+    public boolean isDisplayed(By locator) {
+
+        try {
+            waitForVisible(locator);
+            return driver.findElement(locator).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

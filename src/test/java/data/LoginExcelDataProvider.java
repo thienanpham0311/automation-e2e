@@ -13,8 +13,8 @@ public class LoginExcelDataProvider {
 
         Object[][] data = ExcelReader.readExcel(
                 filePath,
-                "Login"
-        );
+                "Login",
+                "LOGIN_INVALID");
 
         for (int i = 0; i < data.length; i++) {
 
