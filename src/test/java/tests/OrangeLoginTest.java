@@ -7,6 +7,7 @@ import org.testng.annotations.Test;
 import pages.OrangeHomePage;
 import pages.OrangeLoginPage;
 import data.OrangeLoginExcelDataProvider;
+import retry.Retry;
 
 public class OrangeLoginTest extends BaseTest {
     private OrangeLoginPage orangeLoginPage;
@@ -14,7 +15,8 @@ public class OrangeLoginTest extends BaseTest {
 
     @Test(
             dataProvider = "loginData",
-            dataProviderClass = OrangeLoginExcelDataProvider.class
+            dataProviderClass = OrangeLoginExcelDataProvider.class,
+            retryAnalyzer = Retry.class
     )
     public void loginTest(
             String scenario,

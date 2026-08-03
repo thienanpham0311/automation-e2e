@@ -12,6 +12,7 @@ public class OrangeHomePage extends BasePage {
 
     public boolean isDashboardDisplayed()
     {
+        waitForVisible(dashboardHeader);
         return isDisplayed(dashboardHeader);
     }
 
