@@ -39,8 +39,8 @@ public class LoginTest extends BaseTest {
         );
 
         loginFlowAutomation.login(
-                TestDataReader.readDefaultUsername(),
-                TestDataReader.readDefaultPassword()
+                TestDataReader.readDefaultUsername("admin"),
+                TestDataReader.readDefaultPassword("admin")
         );
     }
     @Test
